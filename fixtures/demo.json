@@ -1,0 +1,332 @@
+[
+  {
+    "action": "stage-boardwalk-index",
+    "data": {
+      "name": "first-publication",
+      "baseline": "alder-shelf",
+      "ttl": 60,
+      "budget": 200,
+      "min_sample": 1,
+      "scope_floor": 1,
+      "holdout_bp": 0,
+      "entries": [
+        {
+          "key": "alder-shelf",
+          "label": "alder-shelf operations unit",
+          "zone": "broad-ridge",
+          "descriptors": [
+            "fern",
+            "shelter",
+            "wide"
+          ],
+          "length_m": 300,
+          "max_grade": 9,
+          "direction": "north",
+          "entrance": "pathhead",
+          "exit": "alder-exit",
+          "covered": true
+        },
+        {
+          "key": "covered-spur",
+          "label": "covered-spur operations unit",
+          "zone": "broad-ridge",
+          "descriptors": [
+            "fern",
+            "shelter"
+          ],
+          "length_m": 150,
+          "max_grade": 4,
+          "direction": "north",
+          "entrance": "pathhead",
+          "exit": "covered-exit",
+          "covered": true
+        },
+        {
+          "key": "dirty-source"
+        }
+      ]
+    },
+    "expect": {
+      "edition": 1,
+      "accepted": 2
+    }
+  },
+  {
+    "action": "publish-boardwalk-index",
+    "data": {
+      "edition": 1,
+      "epoch": 0,
+      "at": 80
+    },
+    "expect": {
+      "edition": 1,
+      "epoch": 1
+    }
+  },
+  {
+    "action": "bind-segment-counter",
+    "data": {
+      "scope": "north-trails",
+      "key": "alder-shelf",
+      "expected_generation": 0,
+      "at": 90
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "ingest-trail-state",
+    "data": {
+      "scope": "north-trails",
+      "key": "alder-shelf",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 1,
+      "at": 100,
+      "payload": {
+        "open": true
+      }
+    },
+    "expect": {
+      "recorded": "usable"
+    }
+  },
+  {
+    "action": "bind-segment-counter",
+    "data": {
+      "scope": "north-trails",
+      "key": "covered-spur",
+      "expected_generation": 0,
+      "at": 90
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "ingest-trail-state",
+    "data": {
+      "scope": "north-trails",
+      "key": "covered-spur",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 2,
+      "at": 100,
+      "payload": {
+        "closed": false,
+        "crowd_per_minute": 16,
+        "blocked_exits": []
+      }
+    },
+    "expect": {
+      "recorded": "usable"
+    }
+  },
+  {
+    "action": "search-boardwalk-sections",
+    "data": {
+      "scope": "north-trails",
+      "at": 110,
+      "receipt": "first-result",
+      "entrance": "pathhead",
+      "zone": "broad-ridge",
+      "descriptors": [
+        "fern",
+        "shelter"
+      ],
+      "length_limit": 800,
+      "grade_limit": 12,
+      "direction": "north",
+      "crowd_limit": 160,
+      "all_weather": true
+    },
+    "expect": {
+      "selected": "covered-spur",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "record-boardwalk-finding",
+    "data": {
+      "receipt": "first-result",
+      "event": "result-first",
+      "at": 112,
+      "received": 114,
+      "label": "section_reached"
+    },
+    "expect": {
+      "recorded": true,
+      "item": "covered-spur"
+    }
+  },
+  {
+    "action": "read-feedback-summary",
+    "data": {
+      "scope": "north-trails",
+      "epoch": 1,
+      "at": 115
+    }
+  },
+  {
+    "action": "stage-boardwalk-index",
+    "data": {
+      "name": "afternoon-index",
+      "baseline": "alder-shelf",
+      "ttl": 60,
+      "budget": 200,
+      "min_sample": 1,
+      "scope_floor": 1,
+      "holdout_bp": 0,
+      "entries": [
+        {
+          "key": "alder-shelf",
+          "label": "alder-shelf operations unit",
+          "zone": "broad-ridge",
+          "descriptors": [
+            "fern",
+            "shelter",
+            "bench"
+          ],
+          "length_m": 300,
+          "max_grade": 9,
+          "direction": "north",
+          "entrance": "pathhead",
+          "exit": "alder-exit",
+          "covered": true
+        },
+        {
+          "key": "covered-spur",
+          "label": "covered-spur operations unit",
+          "zone": "broad-ridge",
+          "descriptors": [
+            "fern",
+            "shelter"
+          ],
+          "length_m": 150,
+          "max_grade": 4,
+          "direction": "north",
+          "entrance": "pathhead",
+          "exit": "covered-exit",
+          "covered": true
+        },
+        {
+          "key": "dirty-source"
+        }
+      ]
+    },
+    "expect": {
+      "edition": 2
+    }
+  },
+  {
+    "action": "publish-boardwalk-index",
+    "data": {
+      "edition": 2,
+      "epoch": 1,
+      "at": 119
+    },
+    "error": 409
+  },
+  {
+    "action": "mirror-search-query",
+    "data": {
+      "scope": "north-trails",
+      "at": 118,
+      "receipt": "mirrored-search",
+      "entrance": "pathhead",
+      "zone": "broad-ridge",
+      "descriptors": [
+        "fern",
+        "shelter"
+      ],
+      "length_limit": 800,
+      "grade_limit": 12,
+      "direction": "north",
+      "crowd_limit": 160,
+      "all_weather": true,
+      "edition": 2
+    },
+    "expect": {
+      "unsafe": false,
+      "lost_exits": []
+    }
+  },
+  {
+    "action": "publish-boardwalk-index",
+    "data": {
+      "edition": 2,
+      "epoch": 1,
+      "at": 119
+    },
+    "expect": {
+      "edition": 2,
+      "epoch": 2
+    }
+  },
+  {
+    "action": "ingest-trail-state",
+    "data": {
+      "scope": "north-trails",
+      "key": "covered-spur",
+      "generation": 1,
+      "sequence": 2,
+      "schema": 15,
+      "at": 120,
+      "payload": {
+        "closed": false,
+        "crowd_per_minute": 16,
+        "blocked_exits": []
+      }
+    },
+    "expect": {
+      "recorded": "quarantined"
+    }
+  },
+  {
+    "action": "search-boardwalk-sections",
+    "data": {
+      "scope": "north-trails",
+      "at": 121,
+      "receipt": "degraded-result",
+      "entrance": "pathhead",
+      "zone": "broad-ridge",
+      "descriptors": [
+        "fern",
+        "shelter"
+      ],
+      "length_limit": 800,
+      "grade_limit": 12,
+      "direction": "north",
+      "crowd_limit": 160,
+      "all_weather": true
+    },
+    "expect": {
+      "selected": "alder-shelf"
+    }
+  },
+  {
+    "action": "bind-segment-counter",
+    "data": {
+      "scope": "north-trails",
+      "key": "covered-spur",
+      "expected_generation": 0,
+      "at": 122
+    },
+    "error": 409
+  },
+  {
+    "action": "read-decision-receipt",
+    "data": {
+      "receipt": "first-result"
+    }
+  },
+  {
+    "action": "sample-outcomes",
+    "data": {
+      "scope": "north-trails",
+      "epoch": 1,
+      "at": 124
+    }
+  }
+]

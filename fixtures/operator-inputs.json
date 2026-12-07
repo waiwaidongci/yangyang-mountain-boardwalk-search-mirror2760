@@ -1,0 +1,89 @@
+{
+  "edition": {
+    "name": "first-publication",
+    "baseline": "alder-shelf",
+    "ttl": 60,
+    "budget": 200,
+    "min_sample": 1,
+    "scope_floor": 1,
+    "holdout_bp": 0,
+    "entries": [
+      {
+        "key": "alder-shelf",
+        "label": "alder-shelf operations unit",
+        "zone": "broad-ridge",
+        "descriptors": [
+          "fern",
+          "shelter",
+          "wide"
+        ],
+        "length_m": 300,
+        "max_grade": 9,
+        "direction": "north",
+        "entrance": "pathhead",
+        "exit": "alder-exit",
+        "covered": true
+      },
+      {
+        "key": "covered-spur",
+        "label": "covered-spur operations unit",
+        "zone": "broad-ridge",
+        "descriptors": [
+          "fern",
+          "shelter"
+        ],
+        "length_m": 150,
+        "max_grade": 4,
+        "direction": "north",
+        "entrance": "pathhead",
+        "exit": "covered-exit",
+        "covered": true
+      },
+      {
+        "key": "dirty-source"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "scope": "north-trails",
+      "key": "alder-shelf",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 1,
+      "at": 100,
+      "payload": {
+        "open": true
+      }
+    },
+    {
+      "scope": "north-trails",
+      "key": "covered-spur",
+      "generation": 1,
+      "sequence": 1,
+      "schema": 2,
+      "at": 100,
+      "payload": {
+        "closed": false,
+        "crowd_per_minute": 16,
+        "blocked_exits": []
+      }
+    }
+  ],
+  "request": {
+    "scope": "north-trails",
+    "at": 110,
+    "receipt": "first-result",
+    "entrance": "pathhead",
+    "zone": "broad-ridge",
+    "descriptors": [
+      "fern",
+      "shelter"
+    ],
+    "length_limit": 800,
+    "grade_limit": 12,
+    "direction": "north",
+    "crowd_limit": 160,
+    "all_weather": true
+  }
+}
